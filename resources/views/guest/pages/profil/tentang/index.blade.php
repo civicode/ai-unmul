@@ -2139,42 +2139,48 @@
                 if (swapKicker) {
                     swapKicker.textContent = ch.kicker;
                     swapKicker.style.color = themeColor;
-                    swapKicker.style.borderColor = themeColor + '60';
                 }
                 if (swapTitle) swapTitle.textContent = ch.title;
                 if (swapSubtitle) swapSubtitle.textContent = ch.subtitle;
                 if (swapBody) swapBody.textContent = ch.body;
                 if (swapIntisariText) swapIntisariText.textContent = ch.intisari;
-                if (quoteIcon) quoteIcon.style.color = themeColor;
                 return;
             }
 
-            // Smooth exit
-            animTargets.forEach(el => el.classList.add('swap-fade-out'));
+            // Exit animation: glide upwards with subtle blur
+            animTargets.forEach(el => {
+                el.classList.remove('kinetic-enter');
+                el.classList.add('kinetic-exit');
+            });
 
             setTimeout(() => {
+                // Update text content
                 if (swapKicker) {
                     swapKicker.textContent = ch.kicker;
                     swapKicker.style.color = themeColor;
-                    swapKicker.style.borderColor = themeColor + '60';
                 }
                 if (swapTitle) swapTitle.textContent = ch.title;
                 if (swapSubtitle) swapSubtitle.textContent = ch.subtitle;
                 if (swapBody) swapBody.textContent = ch.body;
                 if (swapIntisariText) swapIntisariText.textContent = ch.intisari;
-                if (quoteIcon) quoteIcon.style.color = themeColor;
 
-                // Prepare for entry from slight offset
+                // Enter animation: glide up from below with blur resolve
                 animTargets.forEach(el => {
-                    el.classList.remove('swap-fade-out');
-                    el.classList.add('swap-fade-in');
-                    void el.offsetWidth;
-                    el.classList.remove('swap-fade-in');
+                    el.classList.remove('kinetic-exit');
+                    el.classList.add('kinetic-enter');
                 });
-            }, 130);
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        animTargets.forEach(el => {
+                            el.classList.remove('kinetic-enter');
+                        });
+                    });
+                });
+            }, 180);
         }
 
-        // Expose globally so inline onclick="goToChapter(i)" works cleanly
+        // Expose globally so step indicators or script can call
         window.goToChapter = function(targetIdx) {
             if (targetIdx < 0 || targetIdx >= chapters.length) return;
             const dir = targetIdx >= activeIdx ? 1 : -1;
