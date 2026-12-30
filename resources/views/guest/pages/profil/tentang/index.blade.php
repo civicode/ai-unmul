@@ -922,7 +922,7 @@
         <!-- Breadcrumb Navigation -->
         <nav class="breadcrumbs text-xs sm:text-sm mb-8 text-base-content/60" aria-label="Breadcrumb">
             <ul>
-                <li><a href="{{ route('guest.beranda.index') }}" class="hover:text-primary transition-colors">Beranda</a></li>
+                <li><a href="/" class="hover:text-primary transition-colors">Beranda</a></li>
                 <li class="text-base-content/40">Profil</li>
                 <li class="text-primary font-semibold">Tentang AI UNMUL</li>
             </ul>
