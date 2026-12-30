@@ -2117,25 +2117,22 @@
                 ambientGlow.style.backgroundColor = themeColor;
             }
 
-            // 4. Chapter pills update
-            const pillContainer = document.getElementById('chapterPills');
-            if (pillContainer) {
-                pillContainer.style.setProperty('--pill-color', themeColor);
-                const pills = pillContainer.querySelectorAll('.chapter-pill');
-                pills.forEach((pill, i) => {
-                    pill.classList.toggle('is-active', i === targetIdx);
-                    pill.style.setProperty('--pill-color', themeColor);
+            // 4. Slim chapter indicator steps
+            if (chapterSteps) {
+                chapterSteps.style.setProperty('--active-ch-color', themeColor);
+                const steps = chapterSteps.querySelectorAll('.pure-chapter-step');
+                steps.forEach((step, i) => {
+                    step.classList.toggle('is-active', i === targetIdx);
                 });
             }
 
-            // 5. Animata Swap Text with Native Fade/Slide
+            if (quoteLine) {
+                quoteLine.style.setProperty('--active-ch-color', themeColor);
+            }
+
+            // 5. Animata Kinetic Center Build text animation
             if (!changed) {
-                if (swapKicker) {
-                    swapKicker.textContent = ch.kicker;
-                    swapKicker.style.color = themeColor;
-                    swapKicker.style.borderColor = themeColor + '60';
-                }
-                if (quoteIcon) quoteIcon.style.color = themeColor;
+                if (swapKicker) swapKicker.style.color = themeColor;
                 return;
             }
 
