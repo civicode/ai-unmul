@@ -2071,18 +2071,17 @@
         const layers = Array.from(document.querySelectorAll('.logo-anatomi-layer[data-layer]'));
         const ambientGlow = document.getElementById('scrollyAmbientGlow');
         const scrollyTrack = document.getElementById('scrollyTrack');
-
+        const chapterSteps = document.getElementById('chapterSteps');
+        const quoteLine = document.getElementById('swapQuoteLine');
 
         // Swap target elements
         const swapKicker = document.getElementById('swapKicker');
         const swapTitle = document.getElementById('swapTitle');
         const swapSubtitle = document.getElementById('swapSubtitle');
         const swapBody = document.getElementById('swapBody');
-        const swapIntisari = document.getElementById('swapIntisari');
         const swapIntisariText = document.getElementById('swapIntisariText');
-        const quoteIcon = document.getElementById('quoteIcon');
 
-        const animTargets = [swapKicker, swapTitle, swapSubtitle, swapBody, swapIntisari].filter(Boolean);
+        const animTargets = Array.from(document.querySelectorAll('.kinetic-target'));
 
         function isDarkMode() {
             return document.documentElement.classList.contains('dark') ||
