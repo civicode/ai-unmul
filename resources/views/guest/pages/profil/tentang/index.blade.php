@@ -1806,10 +1806,10 @@
                     </div>
 
                     <div class="flex-shrink-0 flex flex-wrap gap-4">
-                        <a href="{{ route('guest.profil.kabinet.index') }}" class="btn btn-primary rounded-full px-7 text-sm font-semibold shadow-sm">
+                        <a href="/profil/kabinet" class="btn btn-primary rounded-full px-7 text-sm font-semibold shadow-sm">
                             Struktur Kabinet <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                         </a>
-                        <a href="{{ route('guest.profil.dari-masa-ke-masa.index') }}" class="btn btn-outline rounded-full px-6 text-sm font-semibold">
+                        <a href="/profil/dari-masa-ke-masa" class="btn btn-outline rounded-full px-6 text-sm font-semibold">
                             Rekam Jejak Sejarah
                         </a>
                     </div>
@@ -1819,15 +1819,13 @@
 
         <!-- Back to Home -->
         <div class="text-center pt-8 pb-12 reveal-on-scroll">
-            <a href="{{ route('guest.beranda.index') }}" class="btn btn-ghost hover:bg-base-200 rounded-full px-8 text-sm border border-base-300 dark:border-white/10">
+            <a href="/" class="btn btn-ghost hover:bg-base-200 rounded-full px-8 text-sm border border-base-300 dark:border-white/10">
                 <i class="fa-solid fa-arrow-left mr-2 text-xs"></i> Kembali ke Beranda
             </a>
         </div>
 
     </div>
 </div>
-
-
 <script>
     // ===== Konsep 2: Central Git Tree & Architectural Telemetry Network =====
     (function() {
