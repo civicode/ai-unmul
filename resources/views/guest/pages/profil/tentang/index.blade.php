@@ -492,56 +492,88 @@
         object-fit: contain;
         opacity: 0;
         transform: scale(0.98);
-        transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+        transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease;
         pointer-events: none;
         user-select: none;
         will-change: opacity, transform;
     }
     .logo-anatomi-layer.is-base {
-        opacity: 0.30;
+        opacity: 0.28;
         transform: scale(1);
     }
     [data-theme="ai_unmul"] .logo-anatomi-layer.is-base,
     [data-theme="ai_unmul_light"] .logo-anatomi-layer.is-base,
     .light .logo-anatomi-layer.is-base {
-        opacity: 0.22;
+        opacity: 0.18;
     }
     .logo-anatomi-layer.is-active {
         opacity: 1;
         transform: scale(1);
-        filter: drop-shadow(0 0 16px var(--layer-glow, rgba(225, 29, 72, 0.35)));
+        filter: drop-shadow(0 0 20px var(--layer-glow, rgba(225, 29, 72, 0.35)));
     }
 
-    /* Swap Text Transitions */
-    .swap-anim-target {
-        transition: opacity 0.20s cubic-bezier(0.16, 1, 0.3, 1), transform 0.20s cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: opacity, transform;
+    /* Animata Kinetic Center Build Text Animation */
+    .kinetic-target {
+        will-change: transform, opacity, filter;
+        transition: opacity 0.36s cubic-bezier(0.2, 0.8, 0.2, 1),
+                    transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1),
+                    filter 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .swap-fade-out {
+    .kinetic-target.kinetic-exit {
         opacity: 0 !important;
-        transform: translateY(-8px) !important;
-        pointer-events: none;
+        transform: translateY(-8px) scale(0.99) !important;
+        filter: blur(3px) !important;
+        transition-duration: 0.22s;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .swap-fade-in {
+    .kinetic-target.kinetic-enter {
         opacity: 0 !important;
-        transform: translateY(8px) !important;
+        transform: translateY(12px) scale(0.985) !important;
+        filter: blur(4px) !important;
     }
 
-    /* Quote Box */
-    .showcase-alert-box {
+    /* Staggered transition delays for cinematic kinetic build */
+    .kinetic-delay-1 { transition-delay: 0.00s; }
+    .kinetic-delay-2 { transition-delay: 0.04s; }
+    .kinetic-delay-3 { transition-delay: 0.08s; }
+    .kinetic-delay-4 { transition-delay: 0.12s; }
+    .kinetic-delay-5 { transition-delay: 0.16s; }
+
+    /* Minimal chapter track indicator (clean, pure, no card) */
+    .pure-chapter-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+    .pure-chapter-step {
+        width: 28px;
+        height: 3px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.15);
+        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        cursor: pointer;
+    }
+    [data-theme="ai_unmul"] .pure-chapter-step,
+    [data-theme="ai_unmul_light"] .pure-chapter-step,
+    .light .pure-chapter-step {
+        background: rgba(0, 0, 0, 0.12);
+    }
+    .pure-chapter-step.is-active {
+        width: 48px;
+        background: var(--active-ch-color, #e11d48);
+        box-shadow: 0 0 10px var(--active-ch-color, #e11d48);
+    }
+
+    /* Pure essence quote line (no card background, just clean typography) */
+    .pure-quote-line {
         display: flex;
         align-items: flex-start;
         gap: 0.75rem;
-        padding: 0.75rem 1rem;
-        border-radius: 0.75rem;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    [data-theme="ai_unmul"] .showcase-alert-box,
-    [data-theme="ai_unmul_light"] .showcase-alert-box,
-    .light .showcase-alert-box {
-        background: rgba(0, 0, 0, 0.03);
-        border-color: rgba(0, 0, 0, 0.06);
+        margin-top: 1.5rem;
+        padding-left: 1rem;
+        border-left: 2px solid var(--active-ch-color, #e11d48);
+        transition: border-color 0.4s ease;
     }
 
     /* ===== Backstage Gallery 3D Stage (Clean & Drag-Ready) ===== */
