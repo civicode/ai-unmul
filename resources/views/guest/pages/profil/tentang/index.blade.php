@@ -2195,7 +2195,6 @@
                 const maxScroll = scrollyTrack.offsetHeight - viewportH;
                 
                 if (maxScroll > 0) {
-                    // Center of that chapter's zone
                     const targetScroll = pinnedStart + ((targetIdx + 0.5) / chapters.length) * maxScroll;
                     isProgrammatic = true;
                     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
@@ -2207,7 +2206,7 @@
             }
         };
 
-        // Precision Continuous Scrollytelling
+        // Continuous Scrollytelling
         let ticking = false;
         function onScroll() {
             if (isProgrammatic || !scrollyTrack) return;
@@ -2234,7 +2233,7 @@
         }
         window.addEventListener('scroll', onScroll, { passive: true });
 
-        // Touch Swipe Gesture on Swap Stage
+        // Touch Swipe
         const stage = document.getElementById('lambangSwapStage');
         if (stage) {
             let touchStartX = 0;
@@ -2257,11 +2256,11 @@
             }, { passive: true });
         }
 
-        // Listen to theme mutations to update active colors dynamically
+        // Theme Mutation Observer
         const themeObs = new MutationObserver(() => setChapter(activeIdx, false));
         themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
-        // Initial setup for chapter 0
+        // Initial setup
         setChapter(0, false);
     })();
 
