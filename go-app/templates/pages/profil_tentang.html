@@ -1534,96 +1534,106 @@
             <div class="separator-line"></div>
         </div>
 
-        <!-- ================= 4. BEDAH ANATOMI LAMBANG ================= -->
+        <!-- ================= 4. BEDAH ANATOMI LAMBANG (PURE POLOS & KINETIC BUILD) ================= -->
         <section class="relative w-full scroll-mt-28" id="lambangSection" aria-label="Filosofi Lambang Resmi">
+            <!-- Pinned Scroll Track: 280vh track ensures peaceful, accurate scroll pacing -->
             <div id="scrollyTrack" class="relative" style="height: 280vh;">
+                <!-- Sticky Scrollytelling Viewport: PURE POLOS (No Card in Card) -->
                 <div class="lambang-scrolly-viewport">
                     
                     <!-- Section Header -->
-                    <div class="text-center mb-4 sm:mb-5">
+                    <div class="text-center mb-3 sm:mb-5">
                         <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
                             Filosofi Lambang <span class="text-gradient-brand">AI UNMUL</span>
                         </h2>
-                        <p class="text-xs sm:text-sm opacity-60 max-w-md mx-auto mt-1.5 leading-relaxed">
+                        <p class="text-xs sm:text-sm opacity-60 max-w-md mx-auto mt-1 leading-relaxed">
                             Setiap elemen simbolik merangkum identitas, arah juang, dan semangat kekeluargaan mahasiswa Informatika.
                         </p>
                     </div>
 
-                    <!-- Showcase Card -->
-                    <div class="showcase-card">
+                    <!-- Pure Polos 2-Column Showcase: Logo & Text ONLY -->
+                    <div class="pure-showcase-container" id="pureShowcase">
 
-                        <!-- Horizontal Chapter Pills -->
-                        <div class="chapter-pills" id="chapterPills">
-                            <button class="chapter-pill is-active" onclick="goToChapter(0)" data-ch="0">01 Tulisan</button>
-                            <button class="chapter-pill" onclick="goToChapter(1)" data-ch="1">02 4 Pilar</button>
-                            <button class="chapter-pill" onclick="goToChapter(2)" data-ch="2">03 Prosesor</button>
-                            <button class="chapter-pill" onclick="goToChapter(3)" data-ch="3">04 Otak</button>
-                            <button class="chapter-pill" onclick="goToChapter(4)" data-ch="4">05 Buku</button>
-                            <button class="chapter-pill" onclick="goToChapter(5)" data-ch="5">06 Sirkuit</button>
-                        </div>
-
-                        <!-- 2-Column: Emblem + Narrative -->
-                        <div class="showcase-2col">
-
-                            <!-- Left: Emblem -->
-                            <div class="flex items-center justify-center">
-                                <div class="logo-stage-clean relative" id="logoStageClean">
-                                    <div id="scrollyAmbientGlow" class="logo-ambient-spotlight" style="background-color: #8D021F;"></div>
-                                    <div id="logoCameraRig" class="logo-camera-rig">
-                                        <img src="/static/images/logo/logo_anatomi_base_grey.png" 
-                                             alt="Insignia Resmi AI UNMUL Base Grayscale" 
-                                             class="logo-anatomi-layer is-base" />
-                                        <img src="/static/images/logo/logo_anatomi_tulisan.png" 
-                                             alt="Tulisan Melengkung" 
-                                             class="logo-anatomi-layer is-active" 
-                                             data-layer="0" />
-                                        <img src="/static/images/logo/logo_anatomi_4pilar.png" 
-                                             alt="4 Orang Bergandengan" 
-                                             class="logo-anatomi-layer" 
-                                             data-layer="1" />
-                                        <img src="/static/images/logo/logo_anatomi_prosesor.png" 
-                                             alt="Prosesor Komputer" 
-                                             class="logo-anatomi-layer" 
-                                             data-layer="2" />
-                                        <img src="/static/images/logo/logo_anatomi_otak.png" 
-                                             alt="Simbol Otak Manusia" 
-                                             class="logo-anatomi-layer" 
-                                             data-layer="3" />
-                                        <img src="/static/images/logo/logo_anatomi_buku.png" 
-                                             alt="Buku Terbuka" 
-                                             class="logo-anatomi-layer" 
-                                             data-layer="4" />
-                                        <img src="/static/images/logo/logo_anatomi_full.png" 
-                                             alt="Kesatuan Lambang Utuh" 
-                                             class="logo-anatomi-layer" 
-                                             data-layer="5" />
-                                    </div>
+                        <!-- Left: Floating Emblem Rig -->
+                        <div class="flex items-center justify-center">
+                            <div class="logo-stage-pure" id="logoStageClean">
+                                <div id="scrollyAmbientGlow" class="logo-ambient-spotlight" style="background-color: #8D021F;"></div>
+                                <div id="logoCameraRig" class="logo-camera-rig">
+                                    <img src="/static/images/logo/logo_anatomi_base_grey.png" 
+                                         alt="Insignia Resmi AI UNMUL Base Grayscale" 
+                                         class="logo-anatomi-layer is-base" />
+                                    <img src="/static/images/logo/logo_anatomi_tulisan.png" 
+                                         alt="Tulisan Melengkung" 
+                                         class="logo-anatomi-layer is-active" 
+                                         data-layer="0" />
+                                    <img src="/static/images/logo/logo_anatomi_4pilar.png" 
+                                         alt="4 Orang Bergandengan" 
+                                         class="logo-anatomi-layer" 
+                                         data-layer="1" />
+                                    <img src="/static/images/logo/logo_anatomi_prosesor.png" 
+                                         alt="Prosesor Komputer" 
+                                         class="logo-anatomi-layer" 
+                                         data-layer="2" />
+                                    <img src="/static/images/logo/logo_anatomi_otak.png" 
+                                         alt="Simbol Otak Manusia" 
+                                         class="logo-anatomi-layer" 
+                                         data-layer="3" />
+                                    <img src="/static/images/logo/logo_anatomi_buku.png" 
+                                         alt="Buku Terbuka" 
+                                         class="logo-anatomi-layer" 
+                                         data-layer="4" />
+                                    <img src="/static/images/logo/logo_anatomi_full.png" 
+                                         alt="Kesatuan Lambang Utuh" 
+                                         class="logo-anatomi-layer" 
+                                         data-layer="5" />
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- Right: Narrative -->
-                            <div class="flex flex-col justify-center" id="lambangSwapStage">
-                                <div class="swap-anim-target badge badge-outline text-[10px] font-mono uppercase tracking-wider mb-2 px-2 py-0.5 text-rose-500 border-rose-500/30" id="swapKicker">
-                                    Elemen 01 dari 06
-                                </div>
-                                <h3 class="swap-anim-target text-xl sm:text-2xl font-black mb-1 leading-snug" id="swapTitle">
-                                    Tulisan Melengkung
-                                </h3>
-                                <h4 class="swap-anim-target text-xs sm:text-sm font-semibold opacity-50 mb-3" id="swapSubtitle">
-                                    Payung Aspirasi Mahasiswa
-                                </h4>
-                                <p class="swap-anim-target text-sm opacity-80 leading-relaxed mb-4" id="swapBody">
-                                    Tulisan &ldquo;ASSOCIATION OF INFORMATICS&rdquo; yang melengkung membentuk kubah menyerupai payung yang menaungi seluruh mahasiswa Informatika. Simbol ini menegaskan mandat himpunan sebagai rumah aspirasi yang senantiasa mengadvokasi, melindungi, dan menyalurkan segenap potensi akademik maupun non-akademik.
+                        <!-- Right: Kinetic Narrative Text (Pure typography, no box) -->
+                        <div class="flex flex-col justify-center" id="lambangSwapStage">
+                            
+                            <!-- Slim Chapter Track (Clickable bar segments) -->
+                            <div class="pure-chapter-indicator" id="chapterSteps" style="--active-ch-color: #e11d48;">
+                                <div class="pure-chapter-step is-active" onclick="goToChapter(0)" title="01 Tulisan"></div>
+                                <div class="pure-chapter-step" onclick="goToChapter(1)" title="02 4 Pilar"></div>
+                                <div class="pure-chapter-step" onclick="goToChapter(2)" title="03 Prosesor"></div>
+                                <div class="pure-chapter-step" onclick="goToChapter(3)" title="04 Otak"></div>
+                                <div class="pure-chapter-step" onclick="goToChapter(4)" title="05 Buku"></div>
+                                <div class="pure-chapter-step" onclick="goToChapter(5)" title="06 Sirkuit"></div>
+                            </div>
+
+                            <!-- Kicker / Badge -->
+                            <div class="kinetic-target kinetic-delay-1 flex items-center gap-2 mb-2">
+                                <span class="text-[11px] font-mono uppercase tracking-widest font-bold" id="swapKicker" style="color: #e11d48;">
+                                    Elemen 01 dari 06 &bull; AD Bab V Pasal 9
+                                </span>
+                            </div>
+
+                            <!-- Title -->
+                            <h3 class="kinetic-target kinetic-delay-2 text-2xl sm:text-3xl font-black mb-1.5 leading-tight tracking-tight text-base-content" id="swapTitle">
+                                Tulisan Melengkung
+                            </h3>
+
+                            <!-- Subtitle -->
+                            <h4 class="kinetic-target kinetic-delay-3 text-sm sm:text-base font-semibold opacity-60 mb-3.5" id="swapSubtitle">
+                                Payung Aspirasi Mahasiswa
+                            </h4>
+
+                            <!-- Body -->
+                            <p class="kinetic-target kinetic-delay-4 text-sm sm:text-base opacity-80 leading-relaxed max-w-xl mb-2" id="swapBody">
+                                Tulisan &ldquo;ASSOCIATION OF INFORMATICS&rdquo; yang melengkung membentuk kubah menyerupai payung yang menaungi seluruh mahasiswa Informatika. Simbol ini menegaskan mandat himpunan sebagai rumah aspirasi yang senantiasa mengadvokasi, melindungi, dan menyalurkan segenap potensi akademik maupun non-akademik.
+                            </p>
+
+                            <!-- Pure Quote Line (No card background) -->
+                            <div class="kinetic-target kinetic-delay-5 pure-quote-line" id="swapQuoteLine" style="--active-ch-color: #e11d48;">
+                                <p class="text-xs sm:text-sm opacity-90 italic leading-relaxed" id="swapIntisariText">
+                                    &ldquo;Rumah aspirasi, advokasi, dan perlindungan segenap potensi mahasiswa.&rdquo;
                                 </p>
-                                <div class="swap-anim-target showcase-alert-box" id="swapIntisari">
-                                    <i class="fa-solid fa-quote-left text-xs text-rose-500 shrink-0 mt-0.5" id="quoteIcon"></i>
-                                    <p class="text-xs opacity-90 font-medium leading-relaxed" id="swapIntisariText">
-                                        Rumah aspirasi, advokasi, dan perlindungan segenap potensi mahasiswa.
-                                    </p>
-                                </div>
                             </div>
 
                         </div>
+
                     </div>
 
                 </div>
